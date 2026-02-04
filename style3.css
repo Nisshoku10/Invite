@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: fixed url('bg-image.png') no-repeat center / cover;
+    font-family: "Playwrite NZ Basic", system-ui, sans-serif;
+    overflow: hidden;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px; /* Increased gap for bigger text */
+    max-width: 650px; /* Slightly increased max-width */
+    width: 100%;
+}
+
+/* Heart loader animation */
+.heart-loader {
+    position: relative;
+    width: 140px; /* Increased size */
+    height: 140px; /* Increased size */
+}
+
+.heart {
+    position: absolute;
+    width: 120px; /* Increased size */
+    height: 120px; /* Increased size */
+    background-color: #ff4081;
+    transform: rotate(45deg);
+    animation: heartbeat 1.2s infinite ease-in-out;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    width: 120px; /* Increased size */
+    height: 120px; /* Increased size */
+    background-color: #ff4081;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart:before {
+    top: -60px; /* Adjusted for larger size */
+    left: 0;
+}
+
+.heart:after {
+    top: 0;
+    left: -60px; /* Adjusted for larger size */
+}
+
+.heart2 {
+    width: 95px; /* Increased size */
+    height: 95px; /* Increased size */
+    animation-delay: 0.2s;
+    background-color: #ff79b0;
+}
+
+.heart2:before,
+.heart2:after {
+    width: 95px; /* Increased size */
+    height: 95px; /* Increased size */
+    background-color: #ff79b0;
+}
+
+.heart3 {
+    width: 70px; /* Increased size */
+    height: 70px; /* Increased size */
+    animation-delay: 0.4s;
+    background-color: #ffb6d9;
+}
+
+.heart3:before,
+.heart3:after {
+    width: 70px; /* Increased size */
+    height: 70px; /* Increased size */
+    background-color: #ffb6d9;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1.1);
+    }
+}
+
+.loading-text {
+    font-size: clamp(2.8rem, 6.5vw, 4rem); /* Significantly increased font size */
+    text-align: center;
+    color: #8E518D;
+    font-weight: 500; /* Slightly bolder */
+    line-height: 1.4; /* Increased line height */
+    letter-spacing: 0.5px; /* Added letter spacing */
+    padding: 0 20px;
+    width: 100%;
+}
+
+.loading-subtext {
+    font-size: clamp(1.6rem, 4vw, 2.2rem); /* Increased font size */
+    text-align: center;
+    color: #d5438c;
+    font-weight: 400; /* Increased weight */
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+}
+
+/* Progress bar */
+.progress-container {
+    width: 85%; /* Increased width */
+    max-width: 450px; /* Increased max-width */
+    height: 16px; /* Increased height */
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 12px; /* Increased border radius */
+    overflow: hidden;
+    margin: 15px 0; /* Increased margin */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff4081, #d5438c, #ff79b0);
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 64, 129, 0.3);
+}
+
+/* Mobile responsiveness with bigger text */
+@media screen and (max-width: 720px) {
+    .loading-content {
+        gap: 40px; /* Increased gap for mobile */
+    }
+    
+    .heart-loader {
+        width: 120px; /* Larger on mobile */
+        height: 120px; /* Larger on mobile */
+    }
+    
+    .heart {
+        width: 100px; /* Larger on mobile */
+        height: 100px; /* Larger on mobile */
+    }
+    
+    .heart:before,
+    .heart:after {
+        width: 100px; /* Larger on mobile */
+        height: 100px; /* Larger on mobile */
+    }
+    
+    .heart2 {
+        width: 80px; /* Larger on mobile */
+        height: 80px; /* Larger on mobile */
+    }
+    
+    .heart2:before,
+    .heart2:after {
+        width: 80px; /* Larger on mobile */
+        height: 80px; /* Larger on mobile */
+    }
+    
+    .heart3 {
+        width: 60px; /* Larger on mobile */
+        height: 60px; /* Larger on mobile */
+    }
+    
+    .heart3:before,
+    .heart3:after {
+        width: 60px; /* Larger on mobile */
+        height: 60px; /* Larger on mobile */
+    }
+    
+    .loading-text {
+        font-size: 2.6rem; /* Much larger on mobile */
+        line-height: 1.3;
+        padding: 0 15px;
+    }
+    
+    .loading-subtext {
+        font-size: 1.8rem; /* Larger on mobile */
+    }
+    
+    .progress-container {
+        height: 14px; /* Larger on mobile */
+        width: 90%; /* Wider on mobile */
+        border-radius: 10px;
+    }
+}
+
+/* For smaller screens */
+@media screen and (max-width: 480px) {
+    .loading-content {
+        gap: 35px;
+    }
+    
+    .heart-loader {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .heart {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .heart:before {
+        top: -45px;
+    }
+    
+    .heart:after {
+        left: -45px;
+    }
+    
+    .heart2 {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .heart2:before,
+    .heart2:after {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .heart3 {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .heart3:before,
+    .heart3:after {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .loading-text {
+        font-size: 2.3rem; /* Still large on small screens */
+        line-height: 1.25;
+    }
+    
+    .loading-subtext {
+        font-size: 1.5rem;
+    }
+    
+    .progress-container {
+        height: 12px;
+    }
+}
+
+/* For your specific tall screen (1604px height) */
+@media screen and (min-height: 1500px) and (max-width: 720px) {
+    .loading-content {
+        gap: 60px; /* Extra large gap for tall screens */
+    }
+    
+    .heart-loader {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .heart {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .heart:before {
+        top: -65px;
+    }
+    
+    .heart:after {
+        left: -65px;
+    }
+    
+    .heart2 {
+        width: 105px;
+        height: 105px;
+    }
+    
+    .heart2:before,
+    .heart2:after {
+        width: 105px;
+        height: 105px;
+    }
+    
+    .heart3 {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .heart3:before,
+    .heart3:after {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .loading-text {
+        font-size: 3.2rem; /* Extra large for tall screens */
+    }
+    
+    .loading-subtext {
+        font-size: 2.4rem; /* Extra large for tall screens */
+    }
+    
+    .progress-container {
+        height: 18px;
+        max-width: 500px;
+        border-radius: 15px;
+    }
+}
+
+/* Animation for when loading completes (green progress bar) */
+@keyframes completePulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+    }
+}
+
+.progress-bar.complete {
+    animation: completePulse 1s infinite;
+}
